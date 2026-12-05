@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPARKKOI — Retro Gaming Vault & Free Digital Drops</title>
+  <meta name="description" content="Official Sparkkoi landing page. Daily Pokémon lore, retro Nintendo & PlayStation vaults, and limited-time free digital products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #0b0d17;
+      --bg-card: rgba(21, 24, 42, 0.72);
+      --bg-card-solid: #15182a;
+      --cream: #f4ebd9;
+      --cream-muted: #b7b0a2;
+      --koi-coral: #ff5e5b;
+      --nintendo-red: #e63946;
+      --gold: #f5b841;
+      --ps-teal: #2ceaa3;
+      --ps-blue: #38bdf8;
+      --lavender: #a78bfa;
+      --border-soft: rgba(244, 235, 217, 0.14);
+      --border-glow: rgba(245, 184, 65, 0.45);
+      --shadow-heavy: 0 24px 60px rgba(0, 0, 0, 0.6);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--cream);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 94, 91, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(167, 139, 250, 0.12), transparent 45%),
+        var(--bg-deep);
+      line-height: 1.6;
+    }
+
+    /* 3D Motion Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Optional Vintage CRT Overlay */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.22;
+      transition: opacity 0.4s ease;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.25) 0px,
+          rgba(0, 0, 0, 0.25) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+    .crt-overlay.off {
+      opacity: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: min(1220px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Typography */
+    .font-display {
+      font-family: 'Syne', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    /* Top Announcement Bar */
+    .drop-banner {
+      background: linear-gradient(90deg, rgba(255, 94, 91, 0.18), rgba(245, 184, 65, 0.22), rgba(44, 234, 163, 0.18));
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ps-teal);
+      box-shadow: 0 0 12px var(--ps-teal);
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .countdown-pill {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(11, 13, 23, 0.8);
+      border: 1px solid var(--border-glow);
+      color: var(--gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* Navigation */
+    header.nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 13, 23, 0.72);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--cream);
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--koi-coral), var(--gold));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(255, 94, 91, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-emblem svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cream);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-toggle {
+      background: rgba(244, 235, 217, 0.07);
+      border: 1px solid var(--border-soft);
+      color: var(--cream);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .icon-toggle:hover,
+    .icon-toggle.active {
+      border-color: var(--ps-teal);
+      background: rgba(44, 234, 163, 0.14);
+      color: var(--ps-teal);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--koi-coral), var(--gold));
+      color: #130f12;
+      box-shadow: 0 12px 30px rgba(255, 94, 91, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(245, 184, 65, 0.42);
+    }
+
+    .btn-yt {
+      background: rgba(230, 57, 70, 0.16);
+      color: var(--cream);
+      border: 1px solid rgba(230, 57, 70, 0.55);
+      box-shadow: 0 8px 24px rgba(230, 57, 70, 0.18);
+    }
+
+    .btn-yt:hover {
+      background: var(--nintendo-red);
+      transform: translateY(-2px);
+    }
+
+    .btn-glass {
+      background: rgba(244, 235, 217, 0.08);
+      color: var(--cream);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(244, 235, 217, 0.15);
+      border-color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(245, 184, 65, 0.12);
+      border: 1px solid rgba(245, 184, 65, 0.35);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cream) 0%, var(--gold) 45%, var(--koi-coral) 75%, var(--ps-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--cream-muted);
+      max-width: 58ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .console-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .console-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(21, 24, 42, 0.75);
+      border: 1px solid var(--border-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+    }
+
+    .ps-symbols {
+      display: inline-flex;
+      gap: 5px;
+      font-weight: 700;
+    }
+    .ps-tri { color: #2ceaa3; }
+    .ps-cir { color: #ff5e5b; }
+    .ps-cro { color: #38bdf8; }
+    .ps-squ { color: #e879f9; }
+
+    /* 3D Interactive Collector's Cartridge Stage */
+    .stage-3d {
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .stage-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 184, 65, 0.28), rgba(255, 94, 91, 0.16) 45%, transparent 72%);
+      filter: blur(24px);
+      z-index: 0;
+      animation: floatGlow 6s ease-in-out infinite;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.1) translateY(-14px); }
+    }
+
+    .holo-vault-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 26px;
+      padding: 22px;
+      background: linear-gradient(155deg, rgba(31, 35, 62, 0.94), rgba(14, 16, 30, 0.98));
+      border: 1.5px solid rgba(245, 184, 65, 0.45);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .holo-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.24), rgba(44, 234, 163, 0.1) 35%, transparent 65%);
+      mix-blend-mode: screen;
+    }
+
+    .holo-vault-card:hover .holo-glare {
+      opacity: 1;
+    }
+
+    .cartridge-ribs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(244, 235, 217, 0.18);
+      transform: translateZ(20px);
+    }
+
+    .rib-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 48px;
+    }
+
+    .rib-lines span {
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(244, 235, 217, 0.22);
+    }
+
+    .cartridge-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.62rem;
+      color: var(--gold);
+      background: rgba(245, 184, 65, 0.14);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 184, 65, 0.35);
+    }
+
+    .cartridge-screen {
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(135deg, #1b1433 0%, #2b1d42 45%, #12293a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      transform: translateZ(34px);
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .pokeball-bg {
+      position: absolute;
+      right: -34px;
+      bottom: -34px;
+      width: 150px;
+      height: 150px;
+      opacity: 0.16;
+      animation: spinSlow 22s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .screen-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ps-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .screen-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .screen-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+
+    .screen-meta span {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(11, 13, 23, 0.65);
+      border: 1px solid rgba(244, 235, 217, 0.16);
+    }
+
+    .cartridge-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateZ(24px);
+    }
+
+    /* Mini D-Pad + Buttons decoration */
+    .dpad {
+      position: relative;
+      width: 44px;
+      height: 44px;
+    }
+    .dpad::before,
+    .dpad::after {
+      content: "";
+      position: absolute;
+      background: #272c47;
+      border: 1px solid rgba(244, 235, 217, 0.22);
+      border-radius: 4px;
+    }
+    .dpad::before {
+      width: 14px;
+      height: 44px;
+      left: 15px;
+      top: 0;
+    }
+    .dpad::after {
+      width: 44px;
+      height: 14px;
+      left: 0;
+      top: 15px;
+    }
+
+    .ab-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .ab-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .ab-btn.b { background: var(--koi-coral); color: #111; }
+    .ab-btn.a { background: var(--ps-teal); color: #111; }
+
+    /* Section Styling */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 38px;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      color: var(--cream-muted);
+      max-width: 52ch;
+      font-size: 0.98rem;
+    }
+
+    /* Channel Showcase Strip */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .channel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-decoration: none;
+      color: var(--cream);
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .channel-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      background: rgba(245, 184, 65, 0.14);
+      border: 1px solid rgba(245, 184, 65, 0.3);
+    }
+
+    .channel-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .channel-card p {
+      font-size: 0.86rem;
+      color: var(--cream-muted);
+    }
+
+    /* Digital Products Free Drops */
+    .drops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .drop-card {
+      background: linear-gradient(160deg, rgba(27, 31, 54, 0.85), rgba(15, 17, 31, 0.92));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      backdrop-filter: blur(14px);
+    }
+
+    .drop-card.featured {
+      border-color: rgba(245, 184, 65, 0.55);
+      box-shadow: 0 20px 50px rgba(245, 184, 65, 0.12);
+    }
+
+    .drop-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--ps-teal);
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .free-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(44, 234, 163, 0.16);
+      color: var(--ps-teal);
+      border: 1px solid rgba(44, 234, 163, 0.45);
+    }
+
+    .strike-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--cream-muted);
+    }
+
+    .strike-price s {
+      opacity: 0.65;
+      margin-right: 6px;
+    }
+
+    .strike-price strong {
+      color: var(--gold);
+    }
+
+    .drop-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .drop-card p {
+      color: var(--cream-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .drop-features {
+      list-style: none;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--cream);
+    }
+
+    .drop-features li::before {
+      content: "✦ ";
+      color: var(--gold);
+    }
+
+    /* Flagship Product: Retro Game Vault Controls */
+    .vault-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      background: rgba(21, 24, 42, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: rgba(244, 235, 217, 0.06);
+      border: 1px solid var(--border-soft);
+      color: var(--cream-muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--cream);
+      border-color: var(--cream-muted);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--koi-coral), var(--gold));
+      color: #110e12;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(11, 13, 23, 0.8);
+      color: var(--cream);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--ps-teal);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+
+    /* Retro Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .game-card {
+      background: linear-gradient(165deg, rgba(26, 30, 52, 0.86), rgba(13, 15, 27, 0.95));
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.58);
+    }
+
+    .game-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0e101f;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .game-thumb-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .game-card:hover .game-thumb-wrap svg {
+      transform: scale(1.06);
+    }
+
+    .brand-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(8px);
+      z-index: 2;
+    }
+
+    .ribbon-nintendo {
+      background: rgba(230, 57, 70, 0.88);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .ribbon-playstation {
+      background: rgba(20, 82, 186, 0.88);
+      color: #e6f6ff;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .rating-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(11, 13, 23, 0.82);
+      border: 1px solid rgba(245, 184, 65, 0.5);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .game-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .game-meta-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ps-teal);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .game-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.24rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .game-features-mini {
+      list-style: none;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--cream-muted);
+    }
+
+    .game-features-mini li::before {
+      content: "▸ ";
+      color: var(--koi-coral);
+    }
+
+    .fact-snippet {
+      margin-top: auto;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(245, 184, 65, 0.08);
+      border-left: 3px solid var(--gold);
+      font-size: 0.82rem;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .fact-snippet strong {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      display: block;
+      margin-bottom: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    .inspect-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(244, 235, 217, 0.08);
+      border: 1px solid var(--border-soft);
+      color: var(--cream);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .inspect-btn:hover {
+      background: linear-gradient(135deg, var(--koi-coral), var(--gold));
+      color: #110e12;
+      border-color: transparent;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 9, 16, 0.82);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      width: min(820px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #1b1f38, #101222);
+      border: 1px solid rgba(245, 184, 65, 0.45);
+      border-radius: 24px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+      position: relative;
+      animation: popUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popUp {
+      from { transform: translateY(24px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(11, 13, 23, 0.82);
+      color: var(--cream);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--koi-coral);
+      color: #111;
+    }
+
+    .modal-hero-art {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-hero-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 28px;
+    }
+
+    .modal-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .modal-panel {
+      background: rgba(11, 13, 23, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .modal-panel h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+
+    .modal-list li::before {
+      content: "◆ ";
+      color: var(--ps-teal);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: rgba(21, 24, 42, 0.95);
+      border: 1px solid var(--ps-teal);
+      color: var(--cream);
+      padding: 14px 20px;
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer CTA */
+    .cta-box {
+      border-radius: 28px;
+      padding: 52px 36px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 94, 91, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(44, 234, 163, 0.18), transparent 45%),
+        rgba(21, 24, 42, 0.85);
+      border: 1px solid rgba(245, 184, 65, 0.35);
+      backdrop-filter: blur(16px);
+      margin-bottom: 48px;
+    }
+
+    .cta-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: var(--cream-muted);
+      max-width: 56ch;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 28px 0 42px;
+      color: var(--cream-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .channel-grid { grid-template-columns: repeat(2, 1fr); }
+      .drops-grid { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .channel-grid { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: 1fr; }
+      .modal-cols { grid-template-columns: 1fr; }
+      .hero { padding: 40px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D High-Motion Graphics Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Subtle Retro CRT Scanlines -->
+  <div id="crt-layer" class="crt-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Limited-Time Free Drop Bar -->
+    <div class="drop-banner">
+      <span class="pulse-dot"></span>
+      <span><strong>LIMITED-TIME FREE DROP:</strong> All Sparkkoi Retro Digital Products are 100% FREE right now</span>
+      <span id="drop-timer" class="countdown-pill">47:59:59</span>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="nav-wrap">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <!-- Stylized Poké-Koi Spark Emblem -->
+            <svg viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="14" stroke="#130f12" stroke-width="2.6" />
+              <path d="M4 18h28" stroke="#130f12" stroke-width="2.6" />
+              <circle cx="18" cy="18" r="4.5" fill="#f4ebd9" stroke="#130f12" stroke-width="2.6" />
+              <path d="M27 7l-3 5h4l-4 5" stroke="#f4ebd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>SPARKKOI</strong>
+            <span>@SPARKKOI // RETRO VAULT</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#channel">YouTube Lore</a></li>
+          <li><a href="#drops">Free Drops</a></li>
+          <li><a href="#retro-vault">Nintendo &amp; PS Vault</a></li>
+        </ul>
+
+        <div class="nav-controls">
+          <button id="audio-toggle" class="icon-toggle" title="Toggle Lo-Fi Chill Synth">
+            <span>♫</span> <span id="audio-label">Lo-Fi: OFF</span>
+          </button>
+          <button id="crt-toggle" class="icon-toggle active" title="Toggle Vintage CRT Scanlines">
+            <span>▣</span> <span>CRT</span>
+          </button>
+          <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="btn btn-yt" style="padding: 9px 15px; font-size: 0.84rem;">
+            ▶ Subscribe
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span>★</span> DAILY POKÉMON SHORTS • RETRO GAMING HISTORY • FREE DROPS
+            </div>
+            <h1>
+              Chill Vintage Vibes.<br />
+              <span class="gradient-text">Legendary Retro Drops.</span>
+            </h1>
+            <p class="lead">
+              Welcome to the official <strong>Sparkkoi</strong> hub — home of daily Pokémon lore, soundtrack deep-dives, <em>Omega Ruby</em> adventures, and curated Nintendo &amp; PlayStation digital collectibles unlocked <strong>free for a limited time</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#retro-vault" class="btn btn-primary">
+                ✦ Explore Retro Vault (FREE)
+              </a>
+              <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+                ▶ Watch @Sparkkoi on YouTube
+              </a>
+              <button id="hero-download-btn" class="btn btn-glass">
+                ↓ Download Collector's Guide
+              </button>
+            </div>
+
+            <div class="console-badges">
+              <div class="console-pill">
+                <span style="color: var(--nintendo-red);">●</span> POKÉMON &amp; NINTENDO
+              </div>
+              <div class="console-pill">
+                <span class="ps-symbols">
+                  <span class="ps-tri">△</span>
+                  <span class="ps-cir">○</span>
+                  <span class="ps-cro">×</span>
+                  <span class="ps-squ">□</span>
+                </span>
+                PLAYSTATION CLASSICS
+              </div>
+              <div class="console-pill">
+                <span style="color: var(--gold);">◈</span> 12 CURATED LEGENDS
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Interactive Collector's Cartridge Centerpiece -->
+          <div class="stage-3d">
+            <div class="stage-glow"></div>
+            <div id="hero-holo-card" class="holo-vault-card" aria-label="Interactive 3D Sparkkoi Retro Cartridge">
+              <div class="holo-glare"></div>
+
+              <div class="cartridge-ribs">
+                <div class="rib-lines">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="cartridge-tag">EDITION 001 // FREE</span>
+                <div class="rib-lines">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="cartridge-screen">
+                <!-- Rotating Geometric Pokéball SVG -->
+                <svg class="pokeball-bg" viewBox="0 0 120 120" fill="none">
+                  <circle cx="60" cy="60" r="52" stroke="#f4ebd9" stroke-width="7"/>
+                  <line x1="8" y1="60" x2="112" y2="60" stroke="#f4ebd9" stroke-width="7"/>
+                  <circle cx="60" cy="60" r="16" fill="#1b1433" stroke="#f4ebd9" stroke-width="7"/>
+                </svg>
+
+                <div class="screen-eyebrow">SPARKKOI ARCHIVE PASS</div>
+                <div class="screen-title">Nintendo &amp; PlayStation<br />Golden Era Vault</div>
+                <p style="font-size: 0.84rem; color: var(--cream-muted); margin-bottom: 14px;">
+                  Move your cursor to tilt this holographic cartridge. Inside: 12 timeless masterpieces, secret trivia facts, and free downloadable packs.
+                </p>
+                <div class="screen-meta">
+                  <span>GBA / DS / N64 / SNES</span>
+                  <span>PS1 / PS2</span>
+                  <span style="color: var(--ps-teal);">UNLOCKED</span>
+                </div>
+              </div>
+
+              <div class="cartridge-controls-row">
+                <div class="dpad" aria-hidden="true"></div>
+                <div style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--cream-muted);">
+                  <div>PRESS START</div>
+                  <div style="color: var(--gold);">SPARKKOI.YT</div>
+                </div>
+                <div class="ab-buttons" aria-hidden="true">
+                  <div class="ab-btn b">B</div>
+                  <div class="ab-btn a">A</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- YOUTUBE CHANNEL PILLARS -->
+      <section id="channel" style="padding-top: 24px;">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">From The YouTube Channel</span>
+              <h2 class="section-title">What’s Playing on @Sparkkoi</h2>
+            </div>
+            <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+              Visit Full Channel →
+            </a>
+          </div>
+
+          <div class="channel-grid">
+            <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <div class="channel-icon">⚡</div>
+              <h3>Daily Pokémon Shorts</h3>
+              <p>Fast-paced lore, Ash Ketchum glow-ups, Pokémon Champions explained, and Trainer deep-dives every day.</p>
+            </a>
+            <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <div class="channel-icon">🎵</div>
+              <h3>Iconic Soundtracks</h3>
+              <p>Ranking gaming history’s greatest themes — from Hoenn’s trumpets to Sinnoh’s jazzy Cynthia piano tracks.</p>
+            </a>
+            <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <div class="channel-icon">🎮</div>
+              <h3>Omega Ruby in Hindi</h3>
+              <p>Chill nostalgic playthroughs revisiting Hoenn’s Mega Evolutions, gym battles, and legendary encounters.</p>
+            </a>
+            <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <div class="channel-icon">📜</div>
+              <h3>Hidden Gaming Facts</h3>
+              <p>One wild fact for every Pokémon game, manga spotlights, and retro Nintendo &amp; PlayStation secrets.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIMITED-TIME FREE DIGITAL PRODUCTS -->
+      <section id="drops">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">Limited-Time Collector Drops</span>
+              <h2 class="section-title">Free Digital Products</h2>
+            </div>
+            <p class="section-sub">
+              Handcrafted digital collectibles for subscribers &amp; retro fans. Normally paid, unlocked <strong>free for 48 hours</strong> — instant one-click downloads with zero paywalls.
+            </p>
+          </div>
+
+          <div class="drops-grid">
+            <!-- Flagship Product -->
+            <article class="drop-card featured">
+              <div>
+                <div class="price-row">
+                  <span class="free-badge">FLAGSHIP • FREE NOW</span>
+                  <span class="strike-price"><s>$19</s> <strong>$0</strong></span>
+                </div>
+                <h3>Nintendo &amp; PlayStation Retro Vault (E-Book)</h3>
+                <p>The complete curated guide to 12 legendary retro games across GBA, DS, SNES, N64, PS1 &amp; PS2 — with key features, scores, and hidden trivia facts.</p>
+                <ul class="drop-features">
+                  <li>12 Legendary Nintendo &amp; PlayStation Classics</li>
+                  <li>Sparkkoi Trivia Fact Files for Every Game</li>
+                  <li>Offline Collectible HTML Book Download</li>
+                </ul>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="#retro-vault" class="btn btn-glass" style="flex: 1;">Preview Live</a>
+                <button class="btn btn-primary" style="flex: 1;" onclick="downloadRetroVaultGuide()">↓ Free Download</button>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="drop-card">
+              <div>
+                <div class="price-row">
+                  <span class="free-badge">FREE DROP</span>
+                  <span class="strike-price"><s>$9</s> <strong>$0</strong></span>
+                </div>
+                <h3>Pokémon Soundtrack &amp; Lore Tier Sheet</h3>
+                <p>A crisp collector’s cheat-sheet ranking the greatest Pokémon battle themes, region music vibes, and rare Ash &amp; Champion trivia straight from Sparkkoi shorts.</p>
+                <ul class="drop-features">
+                  <li>Gen 1–9 Soundtrack Mood Breakdown</li>
+                  <li>Top 10 Hidden Pokémon Game Facts</li>
+                  <li>Printable &amp; Mobile-Friendly Edition</li>
+                </ul>
+              </div>
+              <button class="btn btn-glass" style="width: 100%;" onclick="downloadPokemonLorePack()">
+                ↓ Claim Free Pack
+              </button>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="drop-card">
+              <div>
+                <div class="price-row">
+                  <span class="free-badge">FREE DROP</span>
+                  <span class="strike-price"><s>$12</s> <strong>$0</strong></span>
+                </div>
+                <h3>Lo-Fi Vintage Koi Retro Wallpaper (HD PNG)</h3>
+                <p>Instant high-resolution desktop wallpaper blending sunset koi warmth, subtle PlayStation geometry, Pokéball moonlight, and vintage synthwave grid lines.</p>
+                <ul class="drop-features">
+                  <li>Generated Live at 1920×1080 Crisp HD</li>
+                  <li>Warm Vintage Lo-Fi Color Grading</li>
+                  <li>Zero Watermark — Free Personal Use</li>
+                </ul>
+              </div>
+              <button class="btn btn-glass" style="width: 100%;" onclick="downloadRetroWallpaper()">
+                ↓ Generate &amp; Download PNG
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLAGSHIP PRODUCT: BEST NINTENDO & PLAYSTATION RETRO GAMES VAULT -->
+      <section id="retro-vault">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">Flagship Interactive Digital Product</span>
+              <h2 class="section-title">Best Nintendo &amp; PlayStation Retro Games</h2>
+            </div>
+            <button class="btn btn-primary" onclick="downloadRetroVaultGuide()">
+              ↓ Download Full 12-Game Guide (FREE)
+            </button>
+          </div>
+
+          <!-- Interactive Filter & Search Toolbar -->
+          <div class="vault-toolbar">
+            <div class="filter-pills" role="tablist" aria-label="Filter retro games">
+              <button class="filter-btn active" data-filter="all">All Legends (12)</button>
+              <button class="filter-btn" data-filter="Nintendo">Nintendo (6)</button>
+              <button class="filter-btn" data-filter="PlayStation">PlayStation (6)</button>
+              <button class="filter-btn" data-filter="Pokemon">Pokémon</button>
+              <button class="filter-btn" data-filter="RPG">RPG &amp; Action</button>
+            </div>
+
+            <div class="search-box">
+              <span>⌕</span>
+              <input id="vault-search" type="search" placeholder="Search title, console, fact..." aria-label="Search retro games" />
+            </div>
+          </div>
+
+          <!-- Dynamic Games Grid -->
+          <div id="games-grid" class="games-grid"></div>
+        </div>
+      </section>
+
+      <!-- FINAL SUBSCRIBE CTA -->
+      <section style="padding-top: 20px;">
+        <div class="container">
+          <div class="cta-box">
+            <span class="section-eyebrow">Join The Trainer &amp; Retro Club</span>
+            <h2>Don’t Miss Tomorrow’s Sparkkoi Drop</h2>
+            <p>
+              New Pokémon facts, retro gaming lore, and chill deep-dives drop daily on YouTube. Subscribe to <strong>@Sparkkoi</strong> to unlock future free digital packs first!
+            </p>
+            <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+              <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                ▶ Subscribe to @Sparkkoi
+              </a>
+              <button class="btn btn-glass" onclick="downloadRetroVaultGuide()">
+                ↓ Grab Free Retro Vault
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <strong class="font-display" style="color: var(--cream);">SPARKKOI</strong> — Retro Gaming Vault &amp; Digital Drops.
+        </div>
+        <div class="font-mono" style="font-size: 0.78rem;">
+          Crafted with Nintendo, Pokémon &amp; PlayStation nostalgia •
+          <a href="https://youtube.com/@sparkkoi?si=8uNVzGcVM7TFKvEK" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: none;">youtube.com/@sparkkoi</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Inspect Cartridge / Disc Modal -->
+  <div id="game-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button id="modal-close-btn" class="modal-close" aria-label="Close modal">✕</button>
+      <div id="modal-art" class="modal-hero-art"></div>
+      <div class="modal-content">
+        <div id="modal-badges" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;"></div>
+        <h2 id="modal-title" class="font-display" style="font-size: 2rem; line-height: 1.15; margin-bottom: 10px;"></h2>
+        <p id="modal-desc" style="color: var(--cream-muted); font-size: 0.98rem;"></p>
+
+        <div class="modal-cols">
+          <div class="modal-panel">
+            <h4>★ Signature Features</h4>
+            <ul id="modal-features" class="modal-list"></ul>
+          </div>
+          <div class="modal-panel">
+            <h4>⚡ Sparkkoi Fact File</h4>
+            <ul id="modal-facts" class="modal-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span style="color: var(--ps-teal);">✦</span>
+    <span id="toast-msg">Download ready!</span>
+  </div>
+
+  <script>
+    /* ==========================================================
+       1. BESPOKE RETRO BOX-ART THUMBNAIL GENERATOR (SVG)
+       Zero external broken image URLs — crisp collector art!
+       ========================================================== */
+    function makeThumbSVG({ bg1, bg2, accent, consoleLabel, titleShort, motif }) {
+      const motifs = {
+        rayquaza: `
+          <circle cx="290" cy="95" r="70" fill="${accent}" opacity="0.18"/>
+          <path d="M70 165 C135 55, 225 185, 315 58" stroke="${accent}" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.9"/>
+          <path d="M70 165 C135 55, 225 185, 315 58" stroke="#f4ebd9" stroke-width="3" stroke-dasharray="10 12" fill="none"/>
+          <circle cx="315" cy="58" r="10" fill="#f5b841"/>
+          <circle cx="115" cy="70" r="24" stroke="#f4ebd9" stroke-width="3" opacity="0.28" fill="none"/>
+          <line x1="91" y1="70" x2="139" y2="70" stroke="#f4ebd9" stroke-width="3" opacity="0.28"/>`,
+        hgss: `
+          <circle cx="135" cy="98" r="46" fill="#f5b841" opacity="0.26"/>
+          <circle cx="255" cy="108" r="42" fill="#93c5fd" opacity="0.26"/>
+          <path d="M95 140 Q135 60 185 110 T285 75" stroke="#f5b841" stroke-width="5" fill="none"/>
+          <path d="M105 155 Q175 125 275 145" stroke="#93c5fd" stroke-width="4" fill="none" opacity="0.8"/>
+          <polygon points="195,48 206,72 232,75 212,92 218,118 195,104 172,118 178,92 158,75 184,72" fill="#f4ebd9" opacity="0.85"/>`,
+        zelda: `
+          <circle cx="200" cy="105" r="68" fill="${accent}" opacity="0.15"/>
+          <polygon points="200,36 168,94 232,94" fill="${accent}" opacity="0.92"/>
+          <polygon points="168,94 136,152 200,152" fill="${accent}" opacity="0.92"/>
+          <polygon points="232,94 200,152 264,152" fill="${accent}" opacity="0.92"/>
+          <path d="M55 170 Q200 135 345 170" stroke="#38bdf8" stroke-width="3" fill="none" opacity="0.7"/>`,
+        mario: `
+          <circle cx="200" cy="102" r="60" fill="#f5b841" opacity="0.2"/>
+          <polygon points="200,40 218,82 264,86 228,115 240,160 200,136 160,160 172,115 136,86 182,82" fill="#f5b841"/>
+          <circle cx="188" cy="96" r="4" fill="#130f12"/><circle cx="212" cy="96" r="4" fill="#130f12"/>
+          <rect x="46" y="150" width="308" height="22" rx="6" fill="#ff5e5b" opacity="0.45"/>`,
+        chrono: `
+          <circle cx="200" cy="105" r="66" stroke="${accent}" stroke-width="4" fill="none" opacity="0.85"/>
+          <circle cx="200" cy="105" r="48" stroke="#f4ebd9" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity="0.6"/>
+          <line x1="200" y1="105" x2="200" y2="56" stroke="#f5b841" stroke-width="5" stroke-linecap="round"/>
+          <line x1="200" y1="105" x2="236" y2="122" stroke="#ff5e5b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="200" cy="105" r="7" fill="#f4ebd9"/>`,
+        metroid: `
+          <ellipse cx="200" cy="98" rx="62" ry="44" fill="${accent}" opacity="0.26" stroke="${accent}" stroke-width="3"/>
+          <circle cx="180" cy="94" r="11" fill="#ff5e5b"/><circle cx="204" cy="84" r="9" fill="#f5b841"/><circle cx="220" cy="102" r="10" fill="#ff5e5b"/>
+          <path d="M164 134 L152 168 M192 140 L190 174 M218 140 L224 174 M242 132 L254 166" stroke="#f4ebd9" stroke-width="4" stroke-linecap="round" opacity="0.75"/>`,
+        mgs: `
+          <rect x="60" y="38" width="280" height="130" rx="8" stroke="${accent}" stroke-width="2" fill="none" opacity="0.45"/>
+          <line x1="60" y1="103" x2="340" y2="103" stroke="${accent}" stroke-width="1" opacity="0.35"/>
+          <text x="200" y="128" text-anchor="middle" font-family="Syne, sans-serif" font-size="78" font-weight="800" fill="${accent}">!</text>
+          <circle cx="96" cy="70" r="16" stroke="#f4ebd9" stroke-width="2" fill="none" opacity="0.5"/>`,
+        ff7: `
+          <circle cx="275" cy="76" r="46" fill="#2ceaa3" opacity="0.26"/>
+          <path d="M235 42 C268 48, 302 72, 326 112" stroke="#2ceaa3" stroke-width="6" fill="none" opacity="0.85"/>
+          <polygon points="150,42 184,42 174,162 158,176 142,162" fill="#d4d8e8" opacity="0.9"/>
+          <circle cx="164" cy="68" r="6" fill="#2ceaa3"/><circle cx="164" cy="86" r="6" fill="#38bdf8"/>
+          <rect x="148" y="166" width="32" height="7" fill="#f5b841"/>`,
+        colossus: `
+          <circle cx="200" cy="82" r="56" fill="#f4ebd9" opacity="0.16"/>
+          <path d="M148 182 L166 86 L200 62 L234 86 L252 182 Z" fill="#0d0f1a" opacity="0.88"/>
+          <circle cx="188" cy="86" r="5" fill="#38bdf8"/><circle cx="212" cy="86" r="5" fill="#38bdf8"/>
+          <path d="M200 105 L200 148 M182 126 L218 126" stroke="#38bdf8" stroke-width="3" opacity="0.7"/>`,
+        gow: `
+          <circle cx="200" cy="108" r="66" fill="#ff5e5b" opacity="0.22"/>
+          <path d="M115 152 Q155 72 215 56 Q188 106 204 156 Z" fill="#f5b841" opacity="0.92"/>
+          <path d="M285 152 Q245 72 185 56 Q212 106 196 156 Z" fill="#ff5e5b" opacity="0.82"/>
+          <path d="M105 170 L295 170" stroke="#f4ebd9" stroke-width="3" opacity="0.4"/>`,
+        sotn: `
+          <circle cx="200" cy="84" r="52" fill="#e63946" opacity="0.78"/>
+          <path d="M110 182 L110 112 L134 94 L154 112 L154 78 L178 58 L200 78 L222 58 L246 78 L246 112 L266 94 L290 112 L290 182 Z" fill="#101222"/>
+          <circle cx="178" cy="100" r="3" fill="#f5b841"/><circle cx="222" cy="100" r="3" fill="#f5b841"/>`,
+        gtasa: `
+          <circle cx="220" cy="112" r="56" fill="#f5b841" opacity="0.85"/>
+          <rect x="0" y="138" width="400" height="72" fill="#151026" opacity="0.85"/>
+          <path d="M98 182 Q112 115 126 78" stroke="#0b0d17" stroke-width="8" fill="none"/>
+          <path d="M126 78 Q92 64 72 86 M126 78 Q106 48 134 42 M126 78 Q156 58 174 84 M126 78 Q144 96 156 116" stroke="#0b0d17" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <line x1="0" y1="154" x2="400" y2="154" stroke="#ff5e5b" stroke-width="2" opacity="0.6"/>`
+      };
+
+      return `
+        <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="g-${motif}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+            <pattern id="grid-${motif}" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="225" fill="url(#g-${motif})"/>
+          <rect width="400" height="225" fill="url(#grid-${motif})"/>
+          ${motifs[motif] || ''}
+          <rect x="0" y="182" width="400" height="43" fill="#0b0d17" fill-opacity="0.72"/>
+          <text x="18" y="208" fill="#f4ebd9" font-family="Syne, sans-serif" font-size="14" font-weight="800" letter-spacing="1">${titleShort}</text>
+          <text x="382" y="207" text-anchor="end" fill="${accent}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${consoleLabel}</text>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================
+       2. CURATED RETRO GAMES DATABASE (12 NINTENDO & PLAYSTATION)
+       ========================================================== */
+    const RETRO_GAMES = [
+      {
+        id: 'emerald',
+        title: 'Pokémon Emerald',
+        brand: 'Nintendo',
+        console: 'Game Boy Advance',
+        year: 2004,
+        rating: '9.8 / 10',
+        tags: ['Nintendo', 'Pokemon', 'RPG'],
+        shortDesc: 'The definitive Hoenn adventure where Team Magma & Aqua awaken Groudon and Kyogre, forcing Rayquaza to descend from the Sky Pillar.',
+        features: [
+          'Legendary 7-facility Battle Frontier endgame',
+          'Animated Pokémon battle sprites & Double Battles',
+          'Re-challenge Gym Leaders via the Match Call system',
+          'Iconic trumpet-driven Hoenn retro soundtrack'
+        ],
+        facts: [
+          'Emerald’s Battle Frontier offered 7 completely distinct rulebooks—including rental-only battles at the Battle Factory.',
+          'Unlike Ruby & Sapphire, Emerald lets you catch BOTH Kyogre and Groudon in the post-game alongside Rayquaza.'
+        ],
+        art: { bg1: '#0a2e22', bg2: '#131d36', accent: '#2ceaa3', consoleLabel: 'GBA • 2004', titleShort: 'POKÉMON EMERALD', motif: 'rayquaza' }
+      },
+      {
+        id: 'hgss',
+        title: 'Pokémon HeartGold & SoulSilver',
+        brand: 'Nintendo',
+        console: 'Nintendo DS',
+        year: 2009,
+        rating: '9.9 / 10',
+        tags: ['Nintendo', 'Pokemon', 'RPG'],
+        shortDesc: 'Widely hailed as the greatest Pokémon remake ever crafted—spanning two entire regions, 16 Gym Badges, and the showdown atop Mt. Silver.',
+        features: [
+          'Any of the 493 Pokémon can physically walk behind you',
+          'Full Johto & Kanto journey with 16 Gym Badges',
+          'Pokéathlon sports stadium & GB Sounds retro music key item',
+          'Shipped with the real-life Pokéwalker pedometer'
+        ],
+        facts: [
+          'Iowa State University tested the Pokéwalker and found it was more accurate at counting steps than several commercial fitness trackers!',
+          'The GB Sounds item lets you switch the entire soundtrack back to authentic 8-bit Game Boy Color chiptunes.'
+        ],
+        art: { bg1: '#2e1d10', bg2: '#141e38', accent: '#f5b841', consoleLabel: 'NDS • 2009', titleShort: 'HEARTGOLD & SOULSILVER', motif: 'hgss' }
+      },
+      {
+        id: 'oot',
+        title: 'The Legend of Zelda: Ocarina of Time',
+        brand: 'Nintendo',
+        console: 'Nintendo 64',
+        year: 1998,
+        rating: '10 / 10',
+        tags: ['Nintendo', 'RPG'],
+        shortDesc: 'The 3D action-adventure blueprint that defined lock-on combat, emotional storytelling, and timeless musical puzzle design across Hyrule.',
+        features: [
+          'Pioneered Z-Targeting lock-on camera combat',
+          'Seamless 7-year child-to-adult time travel mechanics',
+          'Interactive Ocarina songs that alter weather & time',
+          'Unforgettable dungeons like the Forest & Spirit Temples'
+        ],
+        facts: [
+          'Early prototypes of Ocarina of Time were actually experimented with in first-person before Miyamoto insisted players see Link in 3D.',
+          'It remains the highest-rated game in Metacritic history with a 99/100 score.'
+        ],
+        art: { bg1: '#112921', bg2: '#1b1736', accent: '#f5b841', consoleLabel: 'N64 • 1998', titleShort: 'OCARINA OF TIME', motif: 'zelda' }
+      },
+      {
+        id: 'sm64',
+        title: 'Super Mario 64',
+        brand: 'Nintendo',
+        console: 'Nintendo 64',
+        year: 1996,
+        rating: '9.8 / 10',
+        tags: ['Nintendo'],
+        shortDesc: 'The joyful 3D platforming revolution where jumping into paintings inside Peach’s Castle unlocked limitless analog acrobatic freedom.',
+        features: [
+          'Fluid 360-degree analog movement, triple jumps & wall kicks',
+          '120 Power Stars hidden across 15 expressive painting worlds',
+          'Dynamic Lakitu camera system built specifically for 3D space',
+          'Iconic Wing, Metal, and Vanish Cap power-ups'
+        ],
+        facts: [
+          'Before building any levels, developers spent months purely perfecting Mario’s movement in a simple room with a rabbit named MIPS.',
+          'Because of its ultra-precise physics, Super Mario 64 became one of the most popular speedrunning games on Earth.'
+        ],
+        art: { bg1: '#33121d', bg2: '#152042', accent: '#ff5e5b', consoleLabel: 'N64 • 1996', titleShort: 'SUPER MARIO 64', motif: 'mario' }
+      },
+      {
+        id: 'chrono',
+        title: 'Chrono Trigger',
+        brand: 'Nintendo',
+        console: 'SNES',
+        year: 1995,
+        rating: '9.9 / 10',
+        tags: ['Nintendo', 'RPG'],
+        shortDesc: 'Created by Japan’s RPG “Dream Team” (Final Fantasy, Dragon Quest, and Dragon Ball’s Akira Toriyama), blending time travel with zero filler.',
+        features: [
+          'Seamless Active Time Battle 2.0 right on the field map',
+          'Dual & Triple Tech combo attacks between party members',
+          '13+ distinct endings shaped by when you challenge Lavos',
+          'Popularized the “New Game+” replay feature'
+        ],
+        facts: [
+          'Akira Toriyama (creator of Dragon Ball) designed every character, monster, and time-machine vehicle in the game.',
+          'You can actually confront and defeat the final boss within the first hour on New Game+ to unlock the secret Developer’s Room ending.'
+        ],
+        art: { bg1: '#1a153a', bg2: '#2d1c14', accent: '#38bdf8', consoleLabel: 'SNES • 1995', titleShort: 'CHRONO TRIGGER', motif: 'chrono' }
+      },
+      {
+        id: 'metroid',
+        title: 'Super Metroid',
+        brand: 'Nintendo',
+        console: 'SNES',
+        year: 1994,
+        rating: '9.7 / 10',
+        tags: ['Nintendo'],
+        shortDesc: 'A masterclass in moody, atmospheric exploration on planet Zebes—teaching players purely through level design with almost zero dialogue.',
+        features: [
+          'Non-linear interconnected map full of secret upgrades',
+          'Wall-jump and shinespark techniques for sequence breaking',
+          'Haunting sci-fi soundscape & environmental storytelling',
+          'Co-created the entire “Metroidvania” genre'
+        ],
+        facts: [
+          'Friendly alien creatures (Etecoons and Dachora) silently demonstrate advanced wall-jumping and shinesparking without a single tutorial popup.',
+          'At 24 megabits, it was the largest SNES cartridge Nintendo had ever released at the time.'
+        ],
+        art: { bg1: '#21102e', bg2: '#0f252e', accent: '#2ceaa3', consoleLabel: 'SNES • 1994', titleShort: 'SUPER METROID', motif: 'metroid' }
+      },
+      {
+        id: 'mgs',
+        title: 'Metal Gear Solid',
+        brand: 'PlayStation',
+        console: 'PlayStation 1',
+        year: 1998,
+        rating: '9.8 / 10',
+        tags: ['PlayStation'],
+        shortDesc: 'Hideo Kojima’s cinematic tactical espionage thriller on Shadow Moses Island that proved video games could rival Hollywood cinema.',
+        features: [
+          'Tension-packed stealth, radar vision cones & cardboard boxes',
+          'Full voice-acted Codec conversations & cinematic camera work',
+          'Unforgettable, wildly creative FOXHOUND boss encounters',
+          'Multiple endings based on your choices under pressure'
+        ],
+        facts: [
+          'To defeat psychic boss Psycho Mantis, you literally had to unplug your PS1 controller from Port 1 and plug it into Port 2 so he couldn’t “read your mind”!',
+          'Psycho Mantis also scanned your PS1 Memory Card and commented on other Konami games you had saved.'
+        ],
+        art: { bg1: '#0f202c', bg2: '#161b26', accent: '#2ceaa3', consoleLabel: 'PS1 • 1998', titleShort: 'METAL GEAR SOLID', motif: 'mgs' }
+      },
+      {
+        id: 'ff7',
+        title: 'Final Fantasy VII',
+        brand: 'PlayStation',
+        console: 'PlayStation 1',
+        year: 1997,
+        rating: '9.8 / 10',
+        tags: ['PlayStation', 'RPG'],
+        shortDesc: 'The 3-disc PlayStation juggernaut that brought JRPGs into global pop culture with Cloud Strife, Sephiroth, and the glowing slums of Midgar.',
+        features: [
+          'Deep Materia orb slotting & limitless spell combinations',
+          'Jaw-dropping 3D FMV cutscenes blended with hand-painted art',
+          'Chocobo breeding, Gold Saucer mini-games & Limit Breaks',
+          'Nobuo Uematsu’s legendary One-Winged Angel orchestral score'
+        ],
+        facts: [
+          'Final Fantasy VII originally began early development on Nintendo hardware before Squaresoft switched to PlayStation’s CD-ROM format for its huge storage capacity.',
+          'Sephiroth’s theme “One-Winged Angel” was the first track in Final Fantasy history to include digitized Latin choir vocals.'
+        ],
+        art: { bg1: '#0c242b', bg2: '#18142b', accent: '#2ceaa3', consoleLabel: 'PS1 • 1997', titleShort: 'FINAL FANTASY VII', motif: 'ff7' }
+      },
+      {
+        id: 'sotc',
+        title: 'Shadow of the Colossus',
+        brand: 'PlayStation',
+        console: 'PlayStation 2',
+        year: 2005,
+        rating: '9.8 / 10',
+        tags: ['PlayStation'],
+        shortDesc: 'A breathtaking, melancholic masterpiece with zero regular enemies—just you, your loyal horse Agro, and 16 skyscraper-sized Colossi.',
+        features: [
+          '16 living puzzle-bosses you climb in real-time using grip stamina',
+          'Dynamic sword sunlight beam that guides you across vast ruins',
+          'Minimalist, hauntingly emotional storytelling without clutter',
+          'Sweeping orchestral soundtrack that swells as you scale giants'
+        ],
+        facts: [
+          'Team Ico originally planned 48 Colossi, narrowed it to 24, and lovingly refined the best 16 so every encounter felt completely unique.',
+          'The game pushed the PlayStation 2 hardware so hard that developers invented custom motion-blur and HDR lighting tricks ahead of their time.'
+        ],
+        art: { bg1: '#1d2436', bg2: '#2e271c', accent: '#38bdf8', consoleLabel: 'PS2 • 2005', titleShort: 'SHADOW OF THE COLOSSUS', motif: 'colossus' }
+      },
+      {
+        id: 'gow2',
+        title: 'God of War II',
+        brand: 'PlayStation',
+        console: 'PlayStation 2',
+        year: 2007,
+        rating: '9.7 / 10',
+        tags: ['PlayStation'],
+        shortDesc: 'Kratos’s furious mythological odyssey across the Island of Creation—widely considered the ultimate swan song of the PlayStation 2 era.',
+        features: [
+          'Silky 60fps Blades of Athena combos & visceral finishing moves',
+          'Epic scale battles against the Colossus of Rhodes & Titans',
+          'Golden Fleece parry mechanics & Icarus Wings aerial gliding',
+          'Seamless puzzle-platforming fused with brutal hack-and-slash'
+        ],
+        facts: [
+          'God of War II launched AFTER the PlayStation 3 was already on shelves—yet still became one of the best-selling and best-looking PS2 games ever made.',
+          'Director Cory Barlog later returned over a decade later to direct the acclaimed 2018 God of War reboot.'
+        ],
+        art: { bg1: '#331015', bg2: '#1a1426', accent: '#ff5e5b', consoleLabel: 'PS2 • 2007', titleShort: 'GOD OF WAR II', motif: 'gow' }
+      },
+      {
+        id: 'sotn',
+        title: 'Castlevania: Symphony of the Night',
+        brand: 'PlayStation',
+        console: 'PlayStation 1',
+        year: 1997,
+        rating: '9.8 / 10',
+        tags: ['PlayStation', 'RPG'],
+        shortDesc: 'Alucard’s gothic journey through Dracula’s labyrinthine castle—fusing razor-sharp 2D pixel animation, RPG loot, and rock-baroque music.',
+        features: [
+          'Mind-blowing mid-game Inverted Castle twist doubling the map',
+          'Deep RPG leveling, hidden relics, familiars & bat/wolf forms',
+          'Some of the finest 2D hand-drawn sprite animation ever made',
+          'Michiru Yamane’s unforgettable gothic rock & classical OST'
+        ],
+        facts: [
+          'While most 1997 PS1 games chased early 3D polygons, Symphony of the Night went all-in on lavish 2D art—making it age far better than almost any PS1 peer.',
+          'Many players thought they finished the game after beating Richter, completely missing the entire upside-down second half!'
+        ],
+        art: { bg1: '#2b0d1d', bg2: '#121329', accent: '#e63946', consoleLabel: 'PS1 • 1997', titleShort: 'SYMPHONY OF THE NIGHT', motif: 'sotn' }
+      },
+      {
+        id: 'gtasa',
+        title: 'Grand Theft Auto: San Andreas',
+        brand: 'PlayStation',
+        console: 'PlayStation 2',
+        year: 2004,
+        rating: '9.8 / 10',
+        tags: ['PlayStation'],
+        shortDesc: 'An unforgettable 90s West Coast sandbox spanning three distinct cities, golden sunsets, iconic radio stations, and CJ’s legendary comeback.',
+        features: [
+          'Three massive cities (Los Santos, San Fierro, Las Venturas) + countryside',
+          'RPG-style stats: hit the gym, learn martial arts, fly jets & customize cars',
+          '11 legendary radio stations packed with 90s hip-hop, rock & funk',
+          'Endless emergent chaos, cheats, and unforgettable characters'
+        ],
+        facts: [
+          'San Andreas remains the single best-selling PlayStation 2 game in history with over 17.3 million copies sold on PS2 alone.',
+          'The map felt gigantic despite being smaller than modern games thanks to clever winding roads, fog, and dramatic elevation changes.'
+        ],
+        art: { bg1: '#3b1d28', bg2: '#1a1530', accent: '#f5b841', consoleLabel: 'PS2 • 2004', titleShort: 'GTA: SAN ANDREAS', motif: 'gtasa' }
+      }
+    ];
+
+    /* ==========================================================
+       3. RENDER RETRO GAMES + FILTER + SEARCH + 3D CARD TILT
+       ========================================================== */
+    const gamesGrid = document.getElementById('games-grid');
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    function renderGames() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = RETRO_GAMES.filter((g) => {
+        const matchFilter = activeFilter === 'all' || g.tags.includes(activeFilter);
+        const matchSearch =
+          !q ||
+          g.title.toLowerCase().includes(q) ||
+          g.console.toLowerCase().includes(q) ||
+          g.brand.toLowerCase().includes(q) ||
+          g.features.some((f) => f.toLowerCase().includes(q)) ||
+          g.facts.some((f) => f.toLowerCase().includes(q));
+        return matchFilter && matchSearch;
+      });
+
+      if (!filtered.length) {
+        gamesGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px; border: 1px dashed var(--border-soft); border-radius: 18px; color: var(--cream-muted);">
+            No retro games matched "<strong>${escapeHtml(searchTerm)}</strong>". Try clearing your filter!
+          </div>`;
+        return;
+      }
+
+      gamesGrid.innerHTML = filtered
+        .map(
+          (g) => `
+          <article class="game-card" data-tilt>
+            <div class="game-thumb-wrap">
+              <span class="brand-ribbon ${g.brand === 'Nintendo' ? 'ribbon-nintendo' : 'ribbon-playstation'}">
+                ${g.brand.toUpperCase()}
+              </span>
+              <span class="rating-pill">★ ${g.rating}</span>
+              ${makeThumbSVG(g.art)}
+            </div>
+            <div class="game-body">
+              <div class="game-meta-line">
+                <span>${g.console}</span>
+                <span>${g.year}</span>
+              </div>
+              <h3>${g.title}</h3>
+              <ul class="game-features-mini">
+                <li>${g.features[0]}</li>
+                <li>${g.features[1]}</li>
+              </ul>
+              <div class="fact-snippet">
+                <strong>⚡ RETRO FACT</strong>
+                ${g.facts[0]}
+              </div>
+              <button class="inspect-btn" onclick="openGameModal('${g.id}')">
+                Inspect Cartridge / Disc →
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      attachCardTilt();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // Filter pill listeners
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        playClickBlip(520);
+        renderGames();
+      });
+    });
+
+    document.getElementById('vault-search').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderGames();
+    });
+
+    /* ==========================================================
+       4. INSPECT MODAL
+       ========================================================== */
+    const modal = document.getElementById('game-modal');
+    function openGameModal(id) {
+      const g = RETRO_GAMES.find((x) => x.id === id);
+      if (!g) return;
+      playClickBlip(660);
+
+      document.getElementById('modal-art').innerHTML = makeThumbSVG(g.art);
+      document.getElementById('modal-badges').innerHTML = `
+        <span class="brand-ribbon ${g.brand === 'Nintendo' ? 'ribbon-nintendo' : 'ribbon-playstation'}" style="position:static;">${g.brand}</span>
+        <span class="console-pill">${g.console} • ${g.year}</span>
+        <span class="console-pill" style="color: var(--gold); border-color: rgba(245,184,65,0.4);">★ ${g.rating}</span>
+      `;
+      document.getElementById('modal-title').textContent = g.title;
+      document.getElementById('modal-desc').textContent = g.shortDesc;
+      document.getElementById('modal-features').innerHTML = g.features.map((f) => `<li>${f}</li>`).join('');
+      document.getElementById('modal-facts').innerHTML = g.facts.map((f) => `<li>${f}</li>`).join('');
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGameModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeGameModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeGameModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGameModal();
+    });
+
+    /* ==========================================================
+       5. 3D HOLOGRAPHIC TILT INTERACTION (Hero & Game Cards)
+       ========================================================== */
+    const heroCard = document.getElementById('hero-holo-card');
+    heroCard.addEventListener('mousemove', (e) => {
+      const rect = heroCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -18;
+      const ry = ((x / rect.width) - 0.5) * 18;
+      heroCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+      heroCard.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+      heroCard.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+    });
+    heroCard.addEventListener('mouseleave', () => {
+      heroCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+
+    function attachCardTilt() {
+      document.querySelectorAll('[data-tilt]').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+          const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      });
+    }
+
+    /* ==========================================================
+       6. REAL WORKING FREE DIGITAL PRODUCT DOWNLOADS
+       ========================================================== */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3600);
+    }
+
+    function triggerFileDownload(filename, content, mime = 'text/html') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Download 1: Offline Collectible HTML E-Book of all 12 Retro Games
+    function downloadRetroVaultGuide() {
+      playClickBlip(740);
+      const cardsHTML = RETRO_GAMES.map(
+        (g, idx) => `
+        <div style="background:#15182a;border:1px solid rgba(244,235,217,0.16);border-radius:16px;padding:20px;margin-bottom:20px;">
+          <div style="font-size:12px;color:#2ceaa3;font-family:monospace;">#${idx + 1} • ${g.brand.toUpperCase()} • ${g.console} (${g.year}) • ★ ${g.rating}</div>
+          <h2 style="margin:6px 0 8px;color:#f4ebd9;">${g.title}</h2>
+          <p style="color:#b7b0a2;margin:0 0 12px;">${g.shortDesc}</p>
+          <strong style="color:#f5b841;font-size:13px;">KEY FEATURES:</strong>
+          <ul style="color:#f4ebd9;margin:6px 0 12px;padding-left:20px;">${g.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+          <strong style="color:#ff5e5b;font-size:13px;">SPARKKOI FACTS:</strong>
+          <ul style="color:#f4ebd9;margin:6px 0 0;padding-left:20px;">${g.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+        </div>`
+      ).join('');
+
+      const ebook = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Sparkkoi Retro Vault Collector's Guide</title></head>
+      <body style="background:#0b0d17;color:#f4ebd9;font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:40px 20px;line-height:1.6;">
+        <div style="text-align:center;margin-bottom:36px;padding:28px;border:1px solid #f5b841;border-radius:20px;background:#15182a;">
+          <div style="color:#f5b841;font-family:monospace;letter-spacing:2px;">SPARKKOI COLLECTOR EDITION • FREE DROP</div>
+          <h1 style="margin:10px 0;">Ultimate Nintendo & PlayStation Retro Vault</h1>
+          <p style="color:#b7b0a2;">Curated by @Sparkkoi — https://youtube.com/@sparkkoi</p>
+        </div>
+        ${cardsHTML}
+      </body></html>`;
+
+      triggerFileDownload('Sparkkoi-Nintendo-PlayStation-Retro-Vault.html', ebook, 'text/html');
+      showToast('Downloaded: Sparkkoi-Nintendo-PlayStation-Retro-Vault.html');
+    }
+
+    document.getElementById('hero-download-btn').addEventListener('click', downloadRetroVaultGuide);
+
+    // Download 2: Sparkkoi Pokémon Soundtrack & Lore Cheat Sheet
+    function downloadPokemonLorePack() {
+      playClickBlip(620);
+      const text = `========================================================
+  SPARKKOI — POKÉMON SOUNDTRACK & LORE COLLECTOR PACK
+  YouTube: https://youtube.com/@sparkkoi
+========================================================
+
+[1] ICONIC POKÉMON SOUNDTRACK TIER LIST (CHILL & HYPE)
+  S+ TIER:
+  - Pokémon Black & White — Dynamic Low-HP & N's Final Battle
+  - Pokémon Diamond & Pearl — Cynthia's Piano & Champion Theme
+  - Pokémon Ruby / Sapphire / Emerald — Hoenn Trumpets & Route 110
+  - Pokémon HeartGold & SoulSilver — National Park (Ultimate Chill)
+  - Pokémon Omega Ruby & Alpha Sapphire — Zinnia's Violin Battle Theme
+
+[2] SPARKKOI RAPID-FIRE POKÉMON FACTS
+  1. Rhydon was the very first Pokémon ever designed by Game Freak.
+  2. In Emerald, you can catch Rayquaza before even challenging the Elite Four.
+  3. The Pokéwalker from HeartGold/SoulSilver beat real fitness pedometers in university tests.
+  4. Pokémon Ruby & Sapphire's iconic brass section earned Hoenn the loving nickname "Trumpet Region".
+  5. Red's Pikachu atop Mt. Silver is level 88 in HeartGold & SoulSilver — the highest-level trainer Pokémon of its era.
+
+Thanks for supporting @Sparkkoi! Subscribe for daily Pokémon shorts & retro drops.
+`;
+      triggerFileDownload('Sparkkoi-Pokemon-Soundtrack-Lore-Pack.txt', text, 'text/plain');
+      showToast('Downloaded: Sparkkoi-Pokemon-Soundtrack-Lore-Pack.txt');
+    }
+
+    // Download 3: Procedural 1920x1080 Lo-Fi Vintage Retro Wallpaper PNG
+    function downloadRetroWallpaper() {
+      playClickBlip(700);
+      const c = document.createElement('canvas');
+      c.width = 1920;
+      c.height = 1080;
+      const ctx = c.getContext('2d');
+
+      // Deep twilight sunset gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, 1080);
+      sky.addColorStop(0, '#0b0d17');
+      sky.addColorStop(0.55, '#1d1638');
+      sky.addColorStop(1, '#3b1c2e');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      // Stars
+      for (let i = 0; i < 160; i++) {
+        ctx.fillStyle = `rgba(244,235,217,${Math.random() * 0.7})`;
+        ctx.beginPath();
+        ctx.arc(Math.random() * 1920, Math.random() * 680, Math.random() * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Vintage Poké-Sun
+      const sunGrad = ctx.createLinearGradient(960, 220, 960, 680);
+      sunGrad.addColorStop(0, '#f5b841');
+      sunGrad.addColorStop(1, '#ff5e5b');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(960, 460, 210, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle Pokéball horizon band across sun
+      ctx.fillStyle = '#18142f';
+      ctx.fillRect(740, 448, 440, 24);
+      ctx.beginPath();
+      ctx.arc(960, 460, 48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f4ebd9';
+      ctx.beginPath();
+      ctx.arc(960, 460, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Retro Perspective Grid
+      ctx.strokeStyle = 'rgba(44, 234, 163, 0.28)';
+      ctx.lineWidth = 2;
+      for (let y = 700; y <= 1080; y += 34) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1920, y);
+        ctx.stroke();
+      }
+      for (let x = -600; x <= 2520; x += 140) {
+        ctx.beginPath();
+        ctx.moveTo(960, 690);
+        ctx.lineTo(x, 1080);
+        ctx.stroke();
+      }
+
+      // PlayStation corner glyphs
+      ctx.font = 'bold 42px monospace';
+      ctx.fillStyle = 'rgba(44,234,163,0.45)'; ctx.fillText('△', 120, 140);
+      ctx.fillStyle = 'rgba(255,94,91,0.45)'; ctx.fillText('○', 180, 140);
+      ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.fillText('×', 240, 140);
+      ctx.fillStyle = 'rgba(232,121,249,0.45)'; ctx.fillText('□', 300, 140);
+
+      // Subtle vintage label
+      ctx.fillStyle = 'rgba(244,235,217,0.85)';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('S P A R K K O I   //   R E T R O   V A U L T', 960, 980);
+
+      const link = document.createElement('a');
+      link.download = 'Sparkkoi-LoFi-Retro-Wallpaper-1080p.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+      showToast('Generated & Downloaded 1080p Retro Wallpaper PNG!');
+    }
+
+    /* ==========================================================
+       7. LIVE COUNTDOWN TIMER (48h Limited-Time Free Drop)
+       ========================================================== */
+    const timerEl = document.getElementById('drop-timer');
+    const storedEnd = localStorage.getItem('sparkkoi_drop_end');
+    let endTime = storedEnd ? parseInt(storedEnd, 10) : Date.now() + 48 * 3600 * 1000;
+    if (endTime <= Date.now()) {
+      endTime = Date.now() + 48 * 3600 * 1000;
+    }
+    localStorage.setItem('sparkkoi_drop_end', String(endTime));
+
+    function tickTimer() {
+      const diff = Math.max(0, endTime - Date.now());
+      const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      timerEl.textContent = `${hrs}:${mins}:${secs}`;
+    }
+    tickTimer();
+    setInterval(tickTimer, 1000);
+
+    /* ==========================================================
+       8. CRT TOGGLE & WEB AUDIO LO-FI CHILL SYNTH ENGINE
+       ========================================================== */
+    const crtToggle = document.getElementById('crt-toggle');
+    const crtLayer = document.getElementById('crt-layer');
+    crtToggle.addEventListener('click', () => {
+      crtLayer.classList.toggle('off');
+      crtToggle.classList.toggle('active');
+      playClickBlip(440);
+    });
+
+    let audioCtx = null;
+    let lofiRunning = false;
+    let lofiInterval = null;
+    const audioToggle = document.getElementById('audio-toggle');
+    const audioLabel = document.getElementById('audio-label');
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playClickBlip(freq = 540) {
+      if (!audioCtx || !lofiRunning) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.11);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.12);
+    }
+
+    // Warm chill Rhodes-like nostalgic chord loop
+    const chords = [
+      [261.63, 329.63, 392.0, 493.88], // Cmaj7
+      [220.0, 261.63, 329.63, 392.0],  // Am7
+      [174.61, 220.0, 261.63, 329.63], // Fmaj7
+      [196.0, 246.94, 293.66, 392.0]   // G6
+    ];
+    let chordIdx = 0;
+
+    function playChillChord() {
+      if (!audioCtx || !lofiRunning) return;
+      const now = audioCtx.currentTime;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(950, now);
+      filter.connect(audioCtx.destination);
+
+      chords[chordIdx % chords.length].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.04);
+        g.gain.setValueAtTime(0.0001, now + i * 0.04);
+        g.gain.linearRampToValueAtTime(0.022, now + i * 0.04 + 0.35);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + 2.8);
+        osc.connect(g).connect(filter);
+        osc.start(now + i * 0.04);
+        osc.stop(now + 2.9);
+      });
+      chordIdx++;
+    }
+
+    audioToggle.addEventListener('click', () => {
+      ensureAudio();
+      lofiRunning = !lofiRunning;
+      audioToggle.classList.toggle('active', lofiRunning);
+      audioLabel.textContent = lofiRunning ? 'Lo-Fi: ON' : 'Lo-Fi: OFF';
+      if (lofiRunning) {
+        playChillChord();
+        lofiInterval = setInterval(playChillChord, 3000);
+        showToast('Lo-Fi Chill Retro Synth enabled ♫');
+      } else {
+        clearInterval(lofiInterval);
+      }
+    });
+
+    /* ==========================================================
+       9. 3D MOTION GRAPHICS BACKGROUND ENGINE (HTML5 CANVAS)
+       Floating 3D PlayStation Glyphs, Koi Sparks & Retro Grid
+       ========================================================== */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = (canvas.width = window.innerWidth);
+    let H = (canvas.height = window.innerHeight);
+
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    window.addEventListener('mousemove', (e) => {
+      mouse.tx = (e.clientX / W - 0.5) * 2;
+      mouse.ty = (e.clientY / H - 0.5) * 2;
+    });
+
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const SHAPES = ['tri', 'cir', 'cro', 'squ', 'orb'];
+    const COLORS = {
+      tri: '#2ceaa3',
+      cir: '#ff5e5b',
+      cro: '#38bdf8',
+      squ: '#c084fc',
+      orb: '#f5b841'
+    };
+
+    const particles = Array.from({ length: 44 }, () => ({
+      x: (Math.random() - 0.5) * 1800,
+      y: (Math.random() - 0.5) * 1100,
+      z: Math.random() * 900 + 120,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.014,
+      vy: -(Math.random() * 0.35 + 0.12),
+      size: Math.random() * 14 + 10,
+      type: SHAPES[Math.floor(Math.random() * SHAPES.length)]
+    }));
+
+    let gridOffset = 0;
+
+    function draw3DBackground() {
+      ctx.clearRect(0, 0, W, H);
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+      // Retro 3D Perspective Floor Grid
+      const horizonY = H * 0.68 + mouse.y * -18;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(245, 184, 65, 0.09)';
+      ctx.lineWidth = 1;
+      gridOffset = (gridOffset + 0.55) % 48;
+
+      for (let i = -14; i <= 14; i++) {
+        ctx.beginPath();
+        ctx.moveTo(W * 0.5 + mouse.x * -40 + i * 32, horizonY);
+        ctx.lineTo(W * 0.5 + mouse.x * -120 + i * 240, H + 40);
+        ctx.stroke();
+      }
+      for (let r = 0; r < 12; r++) {
+        const t = (r * 48 + gridOffset) / (12 * 48);
+        const y = horizonY + t * t * (H - horizonY + 40);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Floating 3D-Projected PlayStation Symbols & Golden Poké-Koi Orbs
+      const focal = 460;
+      particles.forEach((p) => {
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.z -= 0.45;
+        if (p.z < 90) {
+          p.z = 980;
+          p.x = (Math.random() - 0.5) * 1800;
+          p.y = (Math.random() - 0.5) * 1100;
+        }
+        if (p.y < -650) p.y = 650;
+
+        const scale = focal / p.z;
+        const sx = W * 0.5 + (p.x - mouse.x * 160) * scale;
+        const sy = H * 0.5 + (p.y - mouse.y * 100) * scale;
+        const r = p.size * scale;
+        const alpha = Math.min(0.45, Math.max(0.05, (1 - p.z / 1000) * 0.5));
+
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(p.rot);
+        ctx.strokeStyle = COLORS[p.type];
+        ctx.fillStyle = COLORS[p.type];
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = Math.max(1.2, 2.2 * scale);
+
+        if (p.type === 'tri') {
+          ctx.beginPath();
+          ctx.moveTo(0, -r);
+          ctx.lineTo(r * 0.88, r * 0.72);
+          ctx.lineTo(-r * 0.88, r * 0.72);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (p.type === 'cir') {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (p.type === 'squ') {
+          ctx.strokeRect(-r * 0.7, -r * 0.7, r * 1.4, r * 1.4);
+        } else if (p.type === 'cro') {
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.65, -r * 0.65);
+          ctx.lineTo(r * 0.65, r * 0.65);
+          ctx.moveTo(r * 0.65, -r * 0.65);
+          ctx.lineTo(-r * 0.65, r * 0.65);
+          ctx.stroke();
+        } else {
+          // Mini Poké-Spark Orb
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.65, 0);
+          ctx.lineTo(r * 0.65, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      requestAnimationFrame(draw3DBackground);
+    }
+
+    // Boot everything
+    renderGames();
+    draw3DBackground();
+  </script>
+</body>
+</html>
